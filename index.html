@@ -231,6 +231,9 @@ body {
 
 <body>
 
+<!-- AUDIO -->
+<audio id="bgMusic" loop></audio>
+
 <!-- INTRO -->
 <div class="intro-screen" id="introScreen">
     <h1 class="intro-title">✨ Enter Into Your Magical Realm ✨</h1>
@@ -270,29 +273,46 @@ body {
 </div>
 
 <script>
+
+/* AUDIO */
+const bgMusic = document.getElementById("bgMusic");
+
+function playGoldenBrown() {
+  bgMusic.src = "assets/golden-brown.mp3";
+  bgMusic.volume = 0.5;
+  bgMusic.play().catch(() => {});
+}
+
+function playHappyBirthdaySong() {
+  bgMusic.pause();
+  bgMusic.src = "assets/happy-birthday.mp3";
+  bgMusic.volume = 0.6;
+  bgMusic.play().catch(() => {});
+}
+
 /* MESSAGES */
 const messages = [
     "Welcome to a little universe crafted just for you ✨💖\nA space where the world slows down…\nAnd only your smile matters for a while 😊🌸\nI’m glad you’re here in this moment.",
     
-    "Sometimes life gets loud, but not here 🌙✨\nHere… everything feels softer, calmer, and brighter — just like you 💛\nTake a breath, relax… this moment belongs to you.\nYou deserve peaceful magic every day ✨🌷",
+    "Sometimes life gets loud, but not here 🌙✨\nHere… everything feels softer (mana gussa thoda zyada ata hai, but still softer), calmer, and brighter — just like you 💛\nTake a breath, relax… this moment belongs to you.\nYou deserve peaceful magic every day ✨🌷",
     
-    "You know what’s beautiful? 🌼\nThe way you bring warmth without even trying…\nThe way your presence changes the energy of a room 💕\nYou’re effortlessly comforting, and that’s rare ✨",
+    "You know what’s beautiful? 🌼\nThe way you're now dealing with hurdles is just fantabulous! 💕\nThe way you bring warmth without even trying…\nYou’re effortlessly comforting, and that’s rare ✨",
     
-    "People like you make the world kinder, sweeter, and softer 🌸💞\nYour little acts, your small smiles… they matter more than you realize.\nYou’re someone who makes hearts feel safe 💖\nAnd that’s a gift you don’t even know you have ✨",
+    "People like you make the world kinder, sweeter, and softer 🌸💞\nYour little acts, your small smiles… they matter more than you realize.\nYou’re someone who makes hearts feel calm and safe 💖\nAnd that’s a gift you don’t even know you have ✨",
     
-    "So pause here for a second… 🌙💗\nForget everything else — responsibilities, noise, stress.\nThis space is only for *you* today.\nA moment dedicated to the amazing person you are ✨🌸",
+    "So pause here for a second… 🌙💗\nForget everything else — responsibilities, noise, stress (bs GATE dhyan me rakhna, Haha!😂).\nThis space is only for 💖*you*💖 today.\nA moment dedicated to the amazing person you are ✨🌸",
     
-    "If no one told you lately… you’re special in your own quiet way 💞\nYou carry softness, strength, and innocence together — beautifully 🌷\nThe world is better because you’re in it ✨\nNever forget that 💖",
+    "If no one told you lately… you’re special in your own quiet way 💞\nYou carry a spark, strength, and innocence together — beautifully 🌷\nYou make things feel a little nicer just by being around ✨\nNever forget that 💖",
     
     "We’re almost at the little surprise… 🎁✨\nBut before that — thank you for being you.\nJust you. That’s enough, always.\nReady for the final magic? 🌟💗",
     
-    "🎉 Happy Birthday! 🎂✨\nMay this year bring you softness, joy, peace, and everything your heart quietly wishes for 💖\nYou deserve the sweetest moments life can offer.\nCelebrate yourself today, you beautiful human 🌸💛"
+    "🎉 Happy Birthday! 🎂✨\nMay this year bring you softness, joy, peace, and everything your heart quietly wishes for 💖\nYou deserve the sweetest moments life can offer.\nCelebrate yourself today, you beautiful human 🌸💛\n(Aur han NEXT page me bhi song hai, sun lena!😂😂)"
 ];
 
 
 /* FIRST ONE = VIDEO */
 const images = [
-    "assets/video1.mp4",
+    "assets/img8.jpg",
     "assets/img1.jpg",
     "assets/img2.jpg",
     "assets/img3.jpg",
@@ -316,6 +336,8 @@ const nextBtn = document.getElementById("nextBtn");
 
 /* INTRO */
 document.getElementById("enterBtn").addEventListener("click", () => {
+    playGoldenBrown();
+
     intro.style.display = "none";
     loading.style.display = "flex";
 
@@ -353,6 +375,7 @@ nextBtn.addEventListener("click", () => {
         showMessage();
     } else {
         main.style.display = "none";
+        playHappyBirthdaySong();
         startFinal();
     }
 });
